@@ -163,3 +163,4 @@ cython_debug/
 .idea/
 
 /input_data/
+/output_data/

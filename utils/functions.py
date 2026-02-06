@@ -19,17 +19,16 @@ def get_image(file_name: str, max_side_px: int = 1536, max_file_mb: float = 5.0)
     :return: {"base64": str, "mime_type": str}
     """
     IMAGE_PATH = PROJECT_ROOT / 'input_data' / file_name
-    file_path = f'input_data/{file_name}'
 
-    if not os.path.isfile(file_path):
-        raise FileNotFoundError(f"Файл не найден: {file_path}")
+    if not os.path.isfile(IMAGE_PATH):
+        raise FileNotFoundError(f"Файл не найден: {IMAGE_PATH}")
 
-    file_size_mb = os.path.getsize(file_path) / (1024 ** 2)
+    file_size_mb = os.path.getsize(IMAGE_PATH) / (1024 ** 2)
     if file_size_mb > max_file_mb:
         print(f"Предупреждение: файл {file_size_mb:.1f} MB — будет обработан, но может быть тяжёлым")
 
     # Определяем mime по расширению
-    ext = os.path.splitext(file_path)[1].lower()
+    ext = os.path.splitext(IMAGE_PATH)[1].lower()
     if ext in (".jpg", ".jpeg"):
         mime_type = "image/jpeg"
         save_format = "JPEG"
@@ -40,7 +39,7 @@ def get_image(file_name: str, max_side_px: int = 1536, max_file_mb: float = 5.0)
         raise ValueError(f"Поддерживаются только .jpg/.jpeg/.png, получено: {ext}")
 
     # Открываем изображение
-    with Image.open(file_path) as img:
+    with Image.open(IMAGE_PATH) as img:
         width, height = img.size
 
         # Resize, если нужно (сохраняем пропорции)
